@@ -8,7 +8,7 @@ void drawGame(Camera3D camera, const Player *player){
     BeginDrawing();
     ClearBackground(RAYWHITE);
         BeginMode3D(camera);
-            //desenharChao();
+            drawFloor();
             //desenharJogador(jogador);            
         EndMode3D();
         DrawFPS(10, 10);
