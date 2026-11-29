@@ -1,4 +1,4 @@
-#include "player.h"
+#include "../include/player.h"
 
 Player loadPlayer(const char *path){
     Player player = { 0 };

@@ -1,4 +1,4 @@
-#include "camera.h"
+#include "../include/camera.h"
 
 Camera3D createCamera(void){
     int fovy = 65.0f;
