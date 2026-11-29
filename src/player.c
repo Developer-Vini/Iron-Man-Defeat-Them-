@@ -20,3 +20,6 @@ void drawPlayer(const Player *player){
 
     DrawModelEx(player->model, player->position, eixoY, player->rotation, scale, WHITE);
 }
+void unloadPlayer(Player *player){
+    UnloadModel(player->model);
+}
