@@ -10,7 +10,10 @@ int main(){
     Camera3D camera = createCamera();
 
     while (!WindowShouldClose()){
-        updateCamera(&camera, &config, (Vector3){0.0f, 0.0f, 0.0f});
+        updatePlayer(&player, GetFrameTime());
+
+        Vector3 target = {player.position.x, 0.0f, player.position.z};
+        updateCamera(&camera, &config, target);
         drawGame(camera, &player);
     }
     
