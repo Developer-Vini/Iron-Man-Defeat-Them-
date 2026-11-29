@@ -8,7 +8,7 @@ typedef struct{
     Vector3 position;
     float rotation;
     float scale;
-
+    float angleLook;
     float speedWalk;
     float speedRun;
 } Player;
@@ -17,6 +17,8 @@ typedef struct {
     float ombro;
     float height;
     float distance;
+    float inclined;
+    float sensitivity;
 } ConfigCamera;
 
 #endif
