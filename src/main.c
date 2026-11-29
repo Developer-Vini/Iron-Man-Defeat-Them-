@@ -13,6 +13,7 @@ typedef struct {
     float distancia;
 } ConfigCamera;
 
+
 void ajustarCamera(ConfigCamera *config){
     float passo = 1.0f * GetFrameTime();
 
@@ -37,16 +38,20 @@ Jogador carregarJogador(const char *caminho){
     TraceLog(LOG_INFO, "existe? %s", FileExists(caminho) ? "sim" : "nao");
 
     jogador.rotacao = 90.0f;
-
     
-
     jogador.modelo = LoadModel(caminho);
     BoundingBox caixa = GetModelBoundingBox(jogador.modelo);
     float altur = caixa.max.y - caixa.min.y;
     
+    Vector3 centro = {
+        (caixa.min.x + caixa.max.x) * 0.5f * jogador.escala, caixa.min.y * jogador.escala,(caixa.min.z + caixa.max.z) * 0.5f * jogador.escala
+    };
+
+
+    centro = Vector3RotateByAxisAngle(centro, (Vector3){0.0f, 1.0f, 0.0f}, jogador.rotacao * DEG2RAD);
+
     jogador.escala =  (altur > 0.0f) ? 1.8 / altur : 1.0f;
-    jogador.posicao = (Vector3){-(caixa.min.x + caixa.max.x) * 0.5f * jogador.escala, -caixa.min.y * jogador.escala, -(caixa.min.z + caixa.max.z) * 0.5 * jogador.escala};
-    jogador.rotacao = 0.0f;
+    jogador.posicao = Vector3Negate(centro);
     return jogador;
 }
 
@@ -105,9 +110,9 @@ int main(){
         ajustarCamera(&config);
         atualizarCamera(&camera, &config, (Vector3){0.0f, 0.0f, 0.0f});
 
-        if(IsKeyPressed(KEY_R)){
-            jogador.rotacao += 90.0f;
-        }
+        // if(IsKeyPressed(KEY_R)){
+        //     jogador.rotacao += 90.0f;
+        // }
         if(IsKeyPressed(KEY_ENTER)){
             TraceLog(LOG_INFO, "ombro %.2f altura %.2f distancia %.2f", config.ombro, config.altura, config.distancia);
         }
