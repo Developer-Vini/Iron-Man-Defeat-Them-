@@ -5,6 +5,7 @@
 void startWindow(void){
     InitWindow(800, 600, "Iron Man: Defeat Them");
     SetTargetFPS(60);
+    DisableCursor();
 }
 void drawGame(Camera3D camera, const Player *player){
     BeginDrawing();
