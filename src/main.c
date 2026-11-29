@@ -7,7 +7,7 @@ int main(){
 
     Player player = loadPlayer("assets/3DModels/iron.glb");
     ConfigCamera config = {
-        .ombro = 0.6f, .height = 1.8f, .distance = 3.0f, .inclined = -0.05f, .sensitivity = 0.003f
+        .ombro = 0.2f, .height = 1.5f, .distance = 1.0f, .inclined = 0.2f, .sensitivity = 0.003f
     };
     Camera3D camera = createCamera();
 
