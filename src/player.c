@@ -14,3 +14,9 @@ Player loadPlayer(const char *path){
     
     return player;
 }
+void drawPlayer(const Player *player){
+    Vector3 eixoY = { 0.0f, 1.0f, 0.0f};
+    Vector3 scale = { player->scale, player->scale, player->scale};
+
+    DrawModelEx(player->model, player->position, eixoY, player->rotation, scale, WHITE);
+}
