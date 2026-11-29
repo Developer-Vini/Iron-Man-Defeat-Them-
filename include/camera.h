@@ -1,18 +1,8 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "raylib.h"
-#include "raymath.h"
+#include "types.h"
 
-typedef struct{
-    Camera3D Camera;
-    int cameraMode;
-    /* data */
-}GameCamera;
-
-void initCamera(GameCamera *camera, Vector3 position, Vector3 target);
-
-
-
+Camera3D createCamera(void);
 
 #endif
