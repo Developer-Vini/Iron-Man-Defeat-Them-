@@ -1,4 +1,6 @@
 #include "window.h"
+#include "player.h"
+#include "cenario.h"
 
 void startWindow(void){
     InitWindow(800, 600, "Iron Man: Defeat Them");
@@ -9,7 +11,7 @@ void drawGame(Camera3D camera, const Player *player){
     ClearBackground(RAYWHITE);
         BeginMode3D(camera);
             drawFloor();
-            //desenharJogador(jogador);            
+            drawPlayer(player);            
         EndMode3D();
         DrawFPS(10, 10);
     EndDrawing();
