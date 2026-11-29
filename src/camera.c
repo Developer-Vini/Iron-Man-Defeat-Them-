@@ -10,3 +10,11 @@ Camera3D createCamera(void){
     camera.projection = projection;
     return camera;
 }
+
+void updateCamera(Camera3D *camera, const ConfigCamera *config, Vector3 alvo){
+    float x = alvo.x - config->ombro;
+    float y = alvo.y + config->height;
+
+    camera->target = (Vector3){x, y, alvo.z - config->distance};
+    camera->position = (Vector3){x, y - 0.2f, alvo.z + 3.0f};
+}

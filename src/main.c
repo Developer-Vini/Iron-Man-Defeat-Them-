@@ -26,10 +26,6 @@ void ajustarCamera(ConfigCamera *config){
 }
 
 void atualizarCamera(Camera3D *camera, const ConfigCamera *config, Vector3 alvo){
-    float x = alvo.x - config->ombro;
-
-    camera->target = (Vector3){x, alvo.y + config->altura, alvo.z - config->distancia};
-    camera->position = (Vector3){x, alvo.y + config->altura - 0.2f, alvo.z + 3.0f};
 }
 Jogador carregarJogador(const char *caminho){
     Jogador jogador = { 0 };
