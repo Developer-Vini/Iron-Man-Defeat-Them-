@@ -8,6 +8,9 @@ typedef struct{
     Vector3 position;
     float rotation;
     float scale;
+
+    float speedWalk;
+    float speedRun;
 } Player;
 
 typedef struct {
