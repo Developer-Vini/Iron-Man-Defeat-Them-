@@ -14,3 +14,7 @@ void drawGame(Camera3D camera, const Player *player){
         DrawFPS(10, 10);
     EndDrawing();
 }
+
+void closeWindow(void){
+    CloseWindow();
+}
