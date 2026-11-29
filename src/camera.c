@@ -25,6 +25,6 @@ void updateCamera(Camera3D *camera, const ConfigCamera *config, Vector3 target, 
     Vector3 beer = Vector3Add(target,  Vector3Scale(right, config->ombro));
     beer.y += config->height;
 
-    camera->position = Vector3Subtract(beer, Vector3Scale(right, config->ombro));
+    camera->position = Vector3Subtract(beer, Vector3Scale(look, config->distance));
     camera->target = Vector3Add(beer, Vector3Scale(look, 3.0f));
 }

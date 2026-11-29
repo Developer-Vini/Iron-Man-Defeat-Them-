@@ -11,7 +11,7 @@ Player loadPlayer(const char *path){
 
     player.scale =  (height > 0.0f) ? 1.8 / height : 1.0f;
     player.position = (Vector3){0.0f, -caixa.min.y * player.scale, 0.0f};
-    player.rotation = 90.0f;
+    player.rotation = 270.0f;
 
     player.speedRun = 6.0f;
     player.speedWalk = 3.0f;
@@ -40,7 +40,7 @@ void drawPlayer(const Player *player){
 
     float angle = player->rotation + player->angleLook * RAD2DEG;
 
-    DrawModelEx(player->model, player->position, eixoY, player->rotation, scale, WHITE);
+    DrawModelEx(player->model, player->position, eixoY, angle, scale, WHITE);
 }
 void unloadPlayer(Player *player){
     UnloadModel(player->model);
