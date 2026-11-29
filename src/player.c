@@ -20,12 +20,14 @@ Player loadPlayer(const char *path){
 }
 
 void updatePlayer(Player *player, float deltaTime){
+    Vector3 front = {sinf(player->angleLook), 0.0f, cosf(player->angleLook)};
+    Vector3 right = {-front.x, 0.0f, front.x};
     Vector3 direction = { 0 };
     
-    if(IsKeyDown(KEY_W)) direction.z -= 1.0f;
-    if(IsKeyDown(KEY_S)) direction.z += 1.0f;
-    if(IsKeyDown(KEY_A)) direction.x += 1.0f;
-    if(IsKeyDown(KEY_D)) direction.x -= 1.0f;
+    if(IsKeyDown(KEY_W)) direction = Vector3Add(direction, front);
+    if(IsKeyDown(KEY_S)) direction = Vector3Subtract(direction, front);
+    if(IsKeyDown(KEY_A)) direction = Vector3Add(direction, right);
+    if(IsKeyDown(KEY_D)) direction = Vector3Subtract(direction, right);
 
     direction = Vector3Normalize(direction);
 
@@ -35,6 +37,8 @@ void updatePlayer(Player *player, float deltaTime){
 void drawPlayer(const Player *player){
     Vector3 eixoY = { 0.0f, 1.0f, 0.0f};
     Vector3 scale = { player->scale, player->scale, player->scale};
+
+    float angle = player->rotation + player->angleLook * RAD2DEG;
 
     DrawModelEx(player->model, player->position, eixoY, player->rotation, scale, WHITE);
 }
