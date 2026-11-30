@@ -27,7 +27,14 @@ Animator loadAnimator(const char *path){
     anim.walk = findAnimation(&anim, "fly_slow");
     anim.run  = findAnimation(&anim, "fly_fast");
     anim.jump = findAnimation(&anim, "jump_start");
-    anim.attack = findAnimation(&anim, "attack_light1");
+ 
+    anim.attackCombo[0] = findAnimation(&anim, "attack_light1");
+    anim.attackCombo[1] = findAnimation(&anim, "attack_light2");
+    anim.attackCombo[2] = findAnimation(&anim, "attack_light3");
+    anim.attackCombo[3] = findAnimation(&anim, "attack_heavy1");
+
+    anim.comboStep = 0;
+    anim.comboQueued = false;
 
     anim.current = anim.idle;
     anim.previous = anim.idle;
