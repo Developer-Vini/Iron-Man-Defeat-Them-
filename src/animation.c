@@ -3,6 +3,8 @@
 #include <string.h>
 
 #define ANIMATION_FPS 30.0f
+#define ANIMATIO_BLEND_TIME 0.20f
+
 
 static int getFrameCount(const Animator *anim, int index){
     return anim->list[index].keyframeCount;
@@ -16,7 +18,6 @@ static int findAnimation(const Animator *anim, const char *name){
     }
     return -1;
 }
-
 Animator loadAnimator(const char *path){
     Animator anim = { 0 };
  
@@ -29,7 +30,9 @@ Animator loadAnimator(const char *path){
     anim.attack = findAnimation(&anim, "attack_light1");
 
     anim.current = anim.idle;
+    anim.previous = anim.idle;
     anim.state = ANIM_IDLE;
+    anim.previousFrame = 0.0f;
     anim.frameSpeed = ANIMATION_FPS;
     anim.blend = 1.0f;
     
@@ -38,39 +41,49 @@ Animator loadAnimator(const char *path){
 
 static void setAnimation(Animator *anim, int index, AnimationState state){
     if(anim->current != index || anim->state != state){
+        anim->previous = anim->current;
+        anim->previousFrame = anim->frame;
         anim->current = index;
         anim->state = state;
+        anim->blend = 0.0f;
         anim->frame = 0.0f;
     }
 }
 // eu deveria ter adicionado funcao para checar os erros akakka, enfim, deixa pra depois. Acho que isso vai da certo
 void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool jumpPressed, bool attackPressed, float deltaTime){
-    if(anim->count == 0) return;
+    if(anim == NULL || anim->list == NULL || anim->count <= 0 || anim->idle < 0) return;
 
-    if(anim->actionPlaying){
-        int frames = getFrameCount(anim, anim->current);
+    if(anim->current < 0 || anim->current >= anim->count){
+        setAnimation(anim, anim->idle, ANIM_IDLE);
+        anim->actionPlaying = false;
+    }
+
+    bool wasActionPlay = anim->actionPlaying;
+
+    if(wasActionPlay){
+        int actionFrames = getFrameCount(anim, anim->current);
         anim->frame += anim->frameSpeed * deltaTime;
-        if(frames <= 0 || anim->frame >= (float)frames){
+        if(actionFrames <= 0 || anim->frame >= (float)actionFrames){
             anim->actionPlaying = false;
             anim->frame = 0.0f;
-        }else{
-            UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
-            return;
+            anim->frame = actionFrames > 0 ?(float)(actionFrames - 1) : 0.0f;
         }
     }
 
-    if(attackPressed){
-        setAnimation(anim, anim->attack, ANIM_ATTACK);
-        anim->actionPlaying = true;
-    }else if(jumpPressed){
-        setAnimation(anim, anim->jump, ANIM_JUMP);
-        anim->actionPlaying = true;
-    }else if(moving && running){
-        setAnimation(anim, anim->run, ANIM_RUN);
-    }else if(moving){
-        setAnimation(anim, anim->walk, ANIM_WALK);
-    }else{
-        setAnimation(anim, anim->idle, ANIM_IDLE);
+    if(!anim->actionPlaying){
+        if(attackPressed){
+            setAnimation(anim, anim->attack, ANIM_ATTACK);
+            anim->actionPlaying = true;
+        }else if(jumpPressed){
+            setAnimation(anim, anim->jump, ANIM_JUMP);
+            anim->actionPlaying = true;
+        }else if(moving && running){
+            setAnimation(anim, anim->run, ANIM_RUN);
+        }else if(moving){
+            setAnimation(anim, anim->walk, ANIM_WALK);
+        }else{
+            setAnimation(anim, anim->idle, ANIM_IDLE);
+        }
     }
 
     int frames = getFrameCount(anim, anim->current);
@@ -78,7 +91,9 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
         return;
     }
 
-    anim->frame += anim->frameSpeed * deltaTime;
+    if(!wasActionPlay){
+        anim->frame += anim->frameSpeed * deltaTime;
+    }
 
     if(anim->actionPlaying){
         if(anim->frame >= (float)frames){
@@ -90,7 +105,33 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
         }
     }
 
-    UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
+    if(anim->previous < 0 || anim->previous >= anim->count){
+        anim->previous = anim->current;
+        anim->previousFrame = anim->frame;
+        anim->blend = 1.0f;
+    }
+
+    if(anim->blend < 1.0f){
+        int previousFrames = getFrameCount(anim, anim->previous);
+        if(previousFrames <= 0){
+            anim->previous = anim->current;
+            anim->previousFrame = anim->frame;
+            anim->blend = 1.0f;
+        }else{
+            anim->blend += deltaTime / ANIMATIO_BLEND_TIME;
+            if(anim->blend > 1.0f){
+                anim->blend = 1.0f;
+            }
+        }
+    }
+
+    if(anim->blend < 1.0f){
+        float blend = anim->blend * anim->blend * (3.0f - 2.0f * anim->blend);
+        UpdateModelAnimationEx(model, anim->list[anim->previous], anim->previousFrame, anim->list[anim->current], anim->frame, blend);
+    }else{
+        UpdateModelAnimation(model, anim->list[anim->current], anim->frame);
+    }
+
 }
 
 void unloadAnimator(Animator *anim){
