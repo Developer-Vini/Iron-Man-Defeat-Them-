@@ -117,7 +117,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
     }
 
     if(!wasActionPlay){
-        anim->frame += anim->frameSpeed * deltaTime;
+        anim->frame += anim->frameSpeed * (anim->state == ANIM_ATTACK ? 1.4f : 1.0f) * deltaTime;
     }
 
     if(anim->actionPlaying){
