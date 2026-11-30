@@ -3,6 +3,14 @@
 
 #include "libs/raylib.h"
 
+typedef enum {
+    ANIM_IDLE,
+    ANIM_WALK,
+    ANIM_RUN,
+    ANIM_JUMP,
+    ANIM_ATTACK
+}AnimationState;
+
 typedef struct{
     ModelAnimation *list;
     int count;

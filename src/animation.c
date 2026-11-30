@@ -47,7 +47,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, floa
         if(anim->blend > 1.0f) anim->blend = 1.0f;
         UpdateModelAnimationEx(model, anim->list[anim->previous], anim->previousFrame, anim->list[anim->current], anim->frame, anim->blend);
     }else{
-        UpdateModelAnimation(model, anim->list[anim->current], anim->frame);
+        UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
     }
 }
 
