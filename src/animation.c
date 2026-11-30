@@ -50,3 +50,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, floa
         UpdateModelAnimation(model, anim->list[anim->current], anim->frame);
     }
 }
+
+void unloadAnimator(Animator *anim){
+    UnloadModelAnimations(anim->list, anim->count);
+}
