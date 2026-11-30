@@ -13,6 +13,8 @@ typedef struct{
 } Animator;
 
 Animator loadAnimator(const char *path);
-
+void unloadAnimator(Animator *anim);
+void updateAnimator(Animator *anim, Model model, bool moving, bool running, float deltaTime);
+ 
 
 #endif
