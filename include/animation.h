@@ -17,12 +17,15 @@ typedef struct{
     int frame, previousFrame;
     int current, previous;
     float blend;
-    int idle, walk, run;
+    AnimationState state;
+    bool actionPlaying;
+    float frameSpeed;
+    int idle, walk, run, jump, attack;
 } Animator;
 
 Animator loadAnimator(const char *path);
 void unloadAnimator(Animator *anim);
-void updateAnimator(Animator *anim, Model model, bool moving, bool running, float deltaTime);
+void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool jumpPressed, bool attackPressed, float deltaTime);
  
 
 #endif
