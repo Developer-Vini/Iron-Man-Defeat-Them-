@@ -22,3 +22,31 @@ Animator loadAnimator(const char *path){
     
     return anim;
 }
+void updateAnimator(Animator *anim, Model model, bool moving, bool running, float deltaTime){
+    if(anim->count == 0) return;
+
+    int next = anim->idle;
+    if(moving) next = running ? anim->run : anim->walk;
+
+    if(next != anim->current){
+        anim->previous = anim->current;
+        anim->previousFrame = anim->frame;
+        anim->current = next;
+        anim->frame = 0.0f;
+        anim->blend = 0.0f;
+    }
+
+    anim->frame += 60.0f * deltaTime;
+
+    while(anim->frame >= anim->list[anim->current].keyframeCount){
+        anim -= anim->list[anim->current].keyframeCount;
+    }
+
+    if(anim->blend < 1.0f){
+        anim->blend += deltaTime / 0.2f;
+        if(anim->blend > 1.0f) anim->blend = 1.0f;
+        UpdateModelAnimationEx(model, anim->list[anim->previous], anim->previousFrame, anim->list[anim->current], anim->frame, anim->blend);
+    }else{
+        UpdateModelAnimation(model, anim->list[anim->current], anim->frame);
+    }
+}
