@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define ANIMATION_FPS 30.0f
+
 static int findAnimation(const Animator *anim, const char *name){
     for(int i = 0; i < anim->count; i++){
         if(strcmp(anim->list[i].name, name)){
@@ -10,6 +12,7 @@ static int findAnimation(const Animator *anim, const char *name){
     }
     return 0;
 }
+
 Animator loadAnimator(const char *path){
     Animator anim = { 0 };
  
@@ -18,8 +21,12 @@ Animator loadAnimator(const char *path){
     anim.idle = findAnimation(&anim, "idle");
     anim.walk = findAnimation(&anim, "fly_slow");
     anim.run  = findAnimation(&anim, "fly_fast");
+    anim.jump = findAnimation(&anim, "jump_start");
+    anim.attack = findAnimation(&anim, "attack_light1");
 
-    anim.current = anim.previous = anim.idle;
+    anim.current = anim.idle;
+    anim.state = ANIM_IDLE;
+    anim.frameSpeed = ANIMATION_FPS;
     anim.blend = 1.0f;
     
     return anim;
