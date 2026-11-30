@@ -2,6 +2,7 @@
 #define TYPES_H
 
 #include "raylib.h"
+#include "animation.h"
 
 typedef struct{
     Model model;
@@ -11,6 +12,7 @@ typedef struct{
     float angleLook;
     float speedWalk;
     float speedRun;
+    Animator anim;
 } Player;
 
 typedef struct {
