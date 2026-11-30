@@ -36,6 +36,14 @@ Animator loadAnimator(const char *path){
     return anim;
 }
 
+static void setAnimation(Animator *anim, int index, AnimationState state){
+    if(anim->current != index || anim->state != state){
+        anim->current = index;
+        anim->state = state;
+        anim->frame = 0.0f;
+    }
+}
+
 // eu deveria ter adicionado funcao para checar os erros akakka, enfim, deixa pra depois. Acho que isso vai da certo
 void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool jumpPressed, bool attackPressed, float deltaTime){
     if(anim->count == 0) return;
@@ -50,6 +58,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
             UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
         }
     }
+
 
 }
 
