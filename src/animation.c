@@ -43,7 +43,6 @@ static void setAnimation(Animator *anim, int index, AnimationState state){
         anim->frame = 0.0f;
     }
 }
-
 // eu deveria ter adicionado funcao para checar os erros akakka, enfim, deixa pra depois. Acho que isso vai da certo
 void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool jumpPressed, bool attackPressed, float deltaTime){
     if(anim->count == 0) return;
@@ -59,7 +58,18 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
         }
     }
 
-
+    if(attackPressed){
+        setAnimation(anim, anim->attack, ANIM_ATTACK);
+        anim->actionPlaying = true;
+    }else if(jumpPressed){
+        setAnimation(anim, anim->jump, ANIM_JUMP);
+    }else if(moving && running){
+        setAnimation(anim, anim->run, ANIM_RUN);
+    }else if(moving){
+        setAnimation(anim, anim->walk, ANIM_WALK);
+    }else{
+        setAnimation(anim, anim->idle, ANIM_IDLE);
+    }
 }
 
 void unloadAnimator(Animator *anim){
