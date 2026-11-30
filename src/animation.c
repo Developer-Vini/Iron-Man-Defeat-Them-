@@ -1,8 +1,10 @@
 #include "../include/animation.h"
+#include <stdio.h>
+#include <string.h>
 
 static int findAnimation(const Animator *anim, const char *name){
     for(int i = 0; i < anim->count; i++){
-        if(TextIsEqual(anim->list[i].name, name)){
+        if(strcmp(anim->list[i].name, name)){
             return i;
         }
     }
