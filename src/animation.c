@@ -39,7 +39,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, floa
     anim->frame += 60.0f * deltaTime;
 
     while(anim->frame >= anim->list[anim->current].keyframeCount){
-        anim -= anim->list[anim->current].keyframeCount;
+        anim->frame -= anim->list[anim->current].keyframeCount;
     }
 
     if(anim->blend < 1.0f){

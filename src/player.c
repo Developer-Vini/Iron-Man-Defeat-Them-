@@ -23,16 +23,15 @@ Player loadPlayer(const char *path){
 
 void updatePlayer(Player *player, float deltaTime){
     Vector3 front = {sinf(player->angleLook), 0.0f, cosf(player->angleLook)};
-    Vector3 right = {-front.x, 0.0f, front.x};
+    Vector3 right = {-front.z, 0.0f, front.x};
     Vector3 direction = { 0 };
     
     if(IsKeyDown(KEY_W)) direction = Vector3Add(direction, front);
     if(IsKeyDown(KEY_S)) direction = Vector3Subtract(direction, front);
-    if(IsKeyDown(KEY_A)) direction = Vector3Add(direction, right);
-    if(IsKeyDown(KEY_D)) direction = Vector3Subtract(direction, right);
+    if(IsKeyDown(KEY_A)) direction = Vector3Subtract(direction, right);
+    if(IsKeyDown(KEY_D)) direction = Vector3Add(direction, right);
 
     direction = Vector3Normalize(direction);
-    
     float speed = IsKeyDown(KEY_LEFT_SHIFT) ? player->speedRun : player->speedWalk;
     player->position = Vector3Add(player->position, Vector3Scale(direction, speed * deltaTime));
 
@@ -49,5 +48,6 @@ void drawPlayer(const Player *player){
     DrawModelEx(player->model, player->position, eixoY, angle, scale, WHITE);
 }
 void unloadPlayer(Player *player){
+    unloadAnimator(&player->anim);
     UnloadModel(player->model);
 }
