@@ -4,6 +4,10 @@
 
 #define ANIMATION_FPS 30.0f
 
+static int getFrameCount(const Animator *anim, int index){
+    return anim->list[index].keyframeCount;
+}
+
 static int findAnimation(const Animator *anim, const char *name){
     for(int i = 0; i < anim->count; i++){
         if(strcmp(anim->list[i].name, name)){
@@ -31,33 +35,22 @@ Animator loadAnimator(const char *path){
     
     return anim;
 }
-void updateAnimator(Animator *anim, Model model, bool moving, bool running, float deltaTime){
+
+// eu deveria ter adicionado funcao para checar os erros akakka, enfim, deixa pra depois. Acho que isso vai da certo
+void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool jumpPressed, bool attackPressed, float deltaTime){
     if(anim->count == 0) return;
 
-    int next = anim->idle;
-    if(moving) next = running ? anim->run : anim->walk;
-
-    if(next != anim->current){
-        anim->previous = anim->current;
-        anim->previousFrame = anim->frame;
-        anim->current = next;
-        anim->frame = 0.0f;
-        anim->blend = 0.0f;
+    if(anim->actionPlaying){
+        int frames = getFrameCount(anim, anim->current);
+        anim->frame += anim->frameSpeed * deltaTime;
+        if(frames <= 0 || anim->frame >= (float)frames){
+            anim->actionPlaying = false;
+            anim->frame = 0.0f;
+        }else{
+            UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
+        }
     }
 
-    anim->frame += 60.0f * deltaTime;
-
-    while(anim->frame >= anim->list[anim->current].keyframeCount){
-        anim->frame -= anim->list[anim->current].keyframeCount;
-    }
-
-    if(anim->blend < 1.0f){
-        anim->blend += deltaTime / 0.2f;
-        if(anim->blend > 1.0f) anim->blend = 1.0f;
-        UpdateModelAnimationEx(model, anim->list[anim->previous], anim->previousFrame, anim->list[anim->current], anim->frame, anim->blend);
-    }else{
-        UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
-    }
 }
 
 void unloadAnimator(Animator *anim){
