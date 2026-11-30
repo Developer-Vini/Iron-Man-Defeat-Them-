@@ -3,7 +3,7 @@
 #include <string.h>
 
 #define ANIMATION_FPS 30.0f
-#define ANIMATIO_BLEND_TIME 0.20f
+#define ANIMATIO_BLEND_TIME 0.6f
 
 
 static int getFrameCount(const Animator *anim, int index){
@@ -30,8 +30,8 @@ Animator loadAnimator(const char *path){
  
     anim.attackCombo[0] = findAnimation(&anim, "attack_light1");
     anim.attackCombo[1] = findAnimation(&anim, "attack_light2");
-    anim.attackCombo[2] = findAnimation(&anim, "attack_light3");
-    anim.attackCombo[3] = findAnimation(&anim, "attack_heavy1");
+    anim.attackCombo[2] = findAnimation(&anim, "attack_stun2");
+    anim.attackCombo[3] = findAnimation(&anim, "attack_light3");
 
     anim.comboStep = 0;
     anim.comboQueued = false;
@@ -65,6 +65,11 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
         anim->actionPlaying = false;
     }
 
+
+    if(attackPressed && anim->actionPlaying && anim->state == ANIM_ATTACK && anim->comboStep < ATTACK_COMBO_LENGHT - 1){
+        anim->comboQueued = true;
+    }
+
     bool wasActionPlay = anim->actionPlaying;
 
     if(wasActionPlay){
@@ -78,18 +83,31 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
     }
 
     if(!anim->actionPlaying){
-        if(attackPressed){
-            setAnimation(anim, anim->attack, ANIM_ATTACK);
+
+        if(anim->comboQueued && anim->state == ANIM_ATTACK && anim->comboStep < ATTACK_COMBO_LENGHT - 1){
+            anim->comboStep++;
+            anim->comboQueued = false;
+            setAnimation(anim, anim->attackCombo[anim->comboStep], ANIM_ATTACK);
             anim->actionPlaying = true;
-        }else if(jumpPressed){
-            setAnimation(anim, anim->jump, ANIM_JUMP);
+        }else if(attackPressed){
+            anim->comboStep = 0;
+            anim->comboQueued = false;
+            setAnimation(anim, anim->attackCombo[0], ANIM_ATTACK);
             anim->actionPlaying = true;
-        }else if(moving && running){
-            setAnimation(anim, anim->run, ANIM_RUN);
-        }else if(moving){
-            setAnimation(anim, anim->walk, ANIM_WALK);
         }else{
-            setAnimation(anim, anim->idle, ANIM_IDLE);
+            anim->comboStep = 0;
+            anim->comboQueued = false;
+
+            if(jumpPressed){
+                setAnimation(anim, anim->jump, ANIM_JUMP);
+                anim->actionPlaying = true;
+            }else if(moving && running){
+                setAnimation(anim, anim->run, ANIM_RUN);
+            }else if(moving){
+                setAnimation(anim, anim->walk, ANIM_WALK);
+            }else{
+                setAnimation(anim, anim->idle, ANIM_IDLE);
+            }
         }
     }
 
