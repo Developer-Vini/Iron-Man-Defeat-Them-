@@ -16,6 +16,8 @@ Player loadPlayer(const char *path){
     player.speedRun = 6.0f;
     player.speedWalk = 3.0f;
     
+    player.anim = loadAnimator(path);
+
     return player;
 }
 
@@ -30,9 +32,13 @@ void updatePlayer(Player *player, float deltaTime){
     if(IsKeyDown(KEY_D)) direction = Vector3Subtract(direction, right);
 
     direction = Vector3Normalize(direction);
-
+    
     float speed = IsKeyDown(KEY_LEFT_SHIFT) ? player->speedRun : player->speedWalk;
     player->position = Vector3Add(player->position, Vector3Scale(direction, speed * deltaTime));
+
+    bool moving = Vector3Length(direction) > 0.0f;
+    bool running = IsKeyDown(KEY_LEFT_SHIFT);
+    updateAnimator(&player->anim, player->model, moving, running, deltaTime);
 }
 void drawPlayer(const Player *player){
     Vector3 eixoY = { 0.0f, 1.0f, 0.0f};
