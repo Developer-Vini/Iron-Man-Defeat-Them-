@@ -92,5 +92,14 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
 }
 
 void unloadAnimator(Animator *anim){
-    UnloadModelAnimations(anim->list, anim->count);
+    if(anim == NULL){
+        return;
+    }
+    if(anim->list != NULL &&  anim->count > 0){    
+        UnloadModelAnimations(anim->list, anim->count);
+    }
+
+    anim->list = NULL;
+    anim->count = 0;
 }
+
