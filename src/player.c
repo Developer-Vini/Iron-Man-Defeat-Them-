@@ -31,13 +31,18 @@ void updatePlayer(Player *player, float deltaTime){
     if(IsKeyDown(KEY_A)) direction = Vector3Subtract(direction, right);
     if(IsKeyDown(KEY_D)) direction = Vector3Add(direction, right);
 
-    direction = Vector3Normalize(direction);
+    float directionLenght = Vector3Length(direction);
+    bool moving = directionLenght > 0.0f;
+
+    if(moving) direction = Vector3Scale(direction, 1.0f / directionLenght);
+
     float speed = IsKeyDown(KEY_LEFT_SHIFT) ? player->speedRun : player->speedWalk;
     player->position = Vector3Add(player->position, Vector3Scale(direction, speed * deltaTime));
-
-    bool moving = Vector3Length(direction) > 0.0f;
     bool running = IsKeyDown(KEY_LEFT_SHIFT);
-    updateAnimator(&player->anim, player->model, moving, running, deltaTime);
+    bool jumpPressed = IsKeyPressed(KEY_SPACE);
+
+    bool attackPressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    updateAnimator(&player->anim, player->model, moving, running, jumpPressed, attackPressed, deltaTime);
 }
 void drawPlayer(const Player *player){
     Vector3 eixoY = { 0.0f, 1.0f, 0.0f};

@@ -14,7 +14,8 @@ typedef enum {
 typedef struct{
     ModelAnimation *list;
     int count;
-    int frame, previousFrame;
+    float frame;
+    int previousFrame;
     int current, previous;
     float blend;
     AnimationState state;

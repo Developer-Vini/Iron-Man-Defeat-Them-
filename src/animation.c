@@ -10,11 +10,11 @@ static int getFrameCount(const Animator *anim, int index){
 
 static int findAnimation(const Animator *anim, const char *name){
     for(int i = 0; i < anim->count; i++){
-        if(strcmp(anim->list[i].name, name)){
+        if(strcmp(anim->list[i].name, name) == 0){
             return i;
         }
     }
-    return 0;
+    return -1;
 }
 
 Animator loadAnimator(const char *path){
@@ -55,6 +55,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
             anim->frame = 0.0f;
         }else{
             UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
+            return;
         }
     }
 
@@ -63,6 +64,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
         anim->actionPlaying = true;
     }else if(jumpPressed){
         setAnimation(anim, anim->jump, ANIM_JUMP);
+        anim->actionPlaying = true;
     }else if(moving && running){
         setAnimation(anim, anim->run, ANIM_RUN);
     }else if(moving){
