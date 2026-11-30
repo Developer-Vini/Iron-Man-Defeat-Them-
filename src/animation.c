@@ -70,6 +70,25 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
     }else{
         setAnimation(anim, anim->idle, ANIM_IDLE);
     }
+
+    int frames = getFrameCount(anim, anim->current);
+    if(frames <= 0){
+        return;
+    }
+
+    anim->frame += anim->frameSpeed * deltaTime;
+
+    if(anim->actionPlaying){
+        if(anim->frame >= (float)frames){
+            anim->frame = (float)(frames - 1);
+        }
+    }else{
+        while(anim->frame >= (float)frames){
+            anim->frame -= (float)frames;
+        }
+    }
+
+    UpdateModelAnimation(model, anim->list[anim->current], (int)anim->frame);
 }
 
 void unloadAnimator(Animator *anim){
