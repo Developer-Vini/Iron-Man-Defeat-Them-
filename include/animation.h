@@ -2,6 +2,7 @@
 #define ANIMATION_H
 
 #include "libs/raylib.h"
+#define ATTACK_COMBO_LENGHT 4
 
 typedef enum {
     ANIM_IDLE,
@@ -22,6 +23,9 @@ typedef struct{
     bool actionPlaying;
     float frameSpeed;
     int idle, walk, run, jump, attack;
+    int attackCombo[ATTACK_COMBO_LENGHT];
+    int comboStep;
+    bool comboQueued;
 } Animator;
 
 Animator loadAnimator(const char *path);

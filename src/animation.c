@@ -145,4 +145,3 @@ void unloadAnimator(Animator *anim){
     anim->list = NULL;
     anim->count = 0;
 }
-
