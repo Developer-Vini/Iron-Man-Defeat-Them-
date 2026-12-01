@@ -15,7 +15,7 @@ int main(){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
 
-        Vector3 target = {player.position.x, 0.0f, player.position.z};
+        Vector3 target = {player.position.x, player.position.y - player.groundY, player.position.z};
         updateCamera(&camera, &config, target, player.angleLook);
         drawGame(camera, &player);
     }
