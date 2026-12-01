@@ -74,7 +74,7 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
 
     if(wasActionPlay){
         int actionFrames = getFrameCount(anim, anim->current);
-        anim->frame += anim->frameSpeed * deltaTime;
+        anim->frame += anim->frameSpeed * (anim->state == ANIM_ATTACK ? 1.4f : 1.0f) * deltaTime;
         if(actionFrames <= 0 || anim->frame >= (float)actionFrames){
             anim->actionPlaying = false;
             anim->frame = 0.0f;

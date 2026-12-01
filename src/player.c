@@ -28,7 +28,7 @@ void updatePlayer(Player *player, float deltaTime){
 
     const float jumpImpulse = 9.5f;
     const float gravity = 8.0f;
-
+    
     Vector3 front = {sinf(player->angleLook), 0.0f, cosf(player->angleLook)};
     Vector3 right = {-front.z, 0.0f, front.x};
     Vector3 direction = { 0 };
