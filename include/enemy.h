@@ -12,5 +12,6 @@ typedef struct{
 }Enemy;
 
 void spawnEnemies(Enemy *enemies, int count);
+void drawEnemies(const Enemy *enemies, int count);
 
 #endif
