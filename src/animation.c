@@ -81,7 +81,6 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
             anim->frame = actionFrames > 0 ?(float)(actionFrames - 1) : 0.0f;
         }
     }
-
     if(!anim->actionPlaying){
 
         if(anim->comboQueued && anim->state == ANIM_ATTACK && anim->comboStep < ATTACK_COMBO_LENGHT - 1){
