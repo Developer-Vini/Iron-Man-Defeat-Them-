@@ -1,6 +1,7 @@
 #include "../include/camera.h"
 #include "../include/win/window.h"
 #include "../include/player.h"
+#include "../include/enemy.h"
 
 int main(){
     startWindow();
@@ -11,13 +12,17 @@ int main(){
     };
     Camera3D camera = createCamera();
 
+    Enemy enemies[MAX_ENEMIES]; 
+    int enemyCount = 5;
+    spawnEnemies(enemies, enemyCount);
+
     while (!WindowShouldClose()){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
 
         Vector3 target = {player.position.x, player.position.y - player.groundY, player.position.z};
         updateCamera(&camera, &config, target, player.angleLook);
-        drawGame(camera, &player);
+        drawGame(camera, &player, enemies, enemyCount);
     }
     
     unloadPlayer(&player);

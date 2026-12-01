@@ -2,7 +2,7 @@
 #define ENEMY_H
 
 #include "types.h"
-
+#define MAX_ENEMIES 8
 typedef struct{
     Vector3 position;
     float speed;
