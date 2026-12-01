@@ -110,7 +110,6 @@ void updateAnimator(Animator *anim, Model model, bool moving, bool running, bool
             }
         }
     }
-
     int frames = getFrameCount(anim, anim->current);
     if(frames <= 0){
         return;

@@ -13,6 +13,10 @@ typedef struct{
     float speedWalk;
     float speedRun;
     Animator anim;
+
+    float groundY;
+    float verticalSpeed;
+    float grounded;
 } Player;
 
 typedef struct {
