@@ -1,7 +1,7 @@
 #include "../include/enemy.h"
 #include "../include/libs/raymath.h"
 
-void spawEnemies(Enemy *enemies, int count){
+void spawnEnemies(Enemy *enemies, int count){
     int i;
     for(i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
