@@ -13,5 +13,5 @@ typedef struct{
 
 void spawnEnemies(Enemy *enemies, int count);
 void drawEnemies(const Enemy *enemies, int count);
-
+void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime);
 #endif
