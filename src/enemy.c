@@ -16,9 +16,16 @@ EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     return enemyModel;
 }
 
-void drawEnemies(const Enemy *enemies, int count){
+void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel){
+    Vector3 axisY = { 0.0f, 1.0f, 0.0f };
+    Vector3 scale = {enemyModel->scale, enemyModel->scale, enemyModel->scale};
     for(int i = 0; i < count; i++){
         if(!enemies[i].alive) continue;
+
+        Vector3 position =  enemies[i].position;
+        position.y += enemyModel->scale;
+
+        DrawModelEx(enemyModel->model, position, axisY, enemies[i].angle + enemyModel->facingOffset, scale, WHITE);
     }
 }
 
