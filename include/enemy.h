@@ -6,12 +6,20 @@
 typedef struct{
     Vector3 position;
     float speed;
+    float angle;
     float radius;
     int health;
     bool alive;
 }Enemy;
 
-void spawnEnemies(Enemy *enemies, int count);
-void drawEnemies(const Enemy *enemies, int count);
-void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime);
+typedef struct {
+    Model model;
+    float scale;
+    float groundY;
+    float facingOffset;
+} EnemyModel;
+
+EnemyModel loadEnemyModel(const char *path, float height, float facingOffset);
+void drawEnemies(const Enemy *enemies, int count, const EnemyModel);
+void unloadEnemyModel(EnemyModel *enemyModel);
 #endif
