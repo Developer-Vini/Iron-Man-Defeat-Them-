@@ -27,9 +27,25 @@ void spawnEnemies(Enemy *enemies, int count){
 
 void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
     const float stopDistance = 2.0f;
+    const float minDistance = 1.5f;
 
     for(int i = 0; i < count; i++){
         if(!enemies[i].alive) continue;
+        for(int j = i + 1; j < count; j++){
+            if(!enemies[j].alive) continue;
+        
+            Vector3 diff = Vector3Subtract(enemies[i].position, enemies[j].position);
+            diff.y = 0.0f;
+            float distance = Vector3Length(diff);
+            
+            if(distance < minDistance){
+                Vector3 push = (distance > 0.001f) ? Vector3Scale(diff, 1.0f / distance) : (Vector3){ 1.0f, 0.0f, 0.0f};
+                float over = (minDistance - distance) * 0.5f;
+                enemies[i].position = Vector3Add(enemies[i].position, Vector3Scale(push, over));
+                enemies[j].position = Vector3Subtract(enemies[j].position, Vector3Scale(push, over));
+        
+            }
+        }
 
         Vector3 toPlayer = Vector3Subtract(target, enemies[i].position);
         toPlayer.y = 0.0f;
