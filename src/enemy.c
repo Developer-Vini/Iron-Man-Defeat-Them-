@@ -33,9 +33,15 @@ void spawnEnemies(Enemy *enemies, int count){
 }
 
 void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
+    if(enemyModel->walkAnim < 0) return;
 
+    ModelAnimation anim = enemyModel->anims[enemyModel->walkAnim];
+    if(anim.keyframeCount <= 0) return;
+
+    enemyModel->frame += 30.0f * deltaTime;
+    enemyModel->frame = fmodf(enemyModel->frame, (float)anim.keyframeCount);
+    UpdateModelAnimation(enemyModel->model, anim, enemyModel->frame);
 }
-
 void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
     const float stopDistance = 2.0f;
     const float minDistance = 1.5f;
