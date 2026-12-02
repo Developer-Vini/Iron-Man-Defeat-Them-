@@ -29,5 +29,5 @@ void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel);
 void unloadEnemyModel(EnemyModel *enemyModel);
 void spawnEnemies(Enemy *enemies, int count);
 void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime);
-
+void updateEnemyModel(EnemyModel *enemyModel, float deltaTime);
 #endif

@@ -13,9 +13,16 @@ EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     enemyModel.groundY = -box.min.y * enemyModel.scale;
     enemyModel.facingOffset = facingOffset;
 
+    enemyModel.anims = LoadModelAnimations(path, &enemyModel.animCount);
+
+    for(int i = 0; i < enemyModel.animCount; i++){
+        TraceLog(LOG_INFO, "animacoes do inimigo %d: %s", i, enemyModel.anims[i].name);
+    }
+
+    enemyModel.walkAnim = (enemyModel.animCount > 0) ? 0 : -1;
+
     return enemyModel;
 }
-
 void spawnEnemies(Enemy *enemies, int count){
     for(int i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
@@ -23,6 +30,10 @@ void spawnEnemies(Enemy *enemies, int count){
             .position = {sinf(angle) * 15.0f, 0.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
         };
     }
+}
+
+void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
+
 }
 
 void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
