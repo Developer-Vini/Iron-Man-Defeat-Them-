@@ -20,7 +20,7 @@ void spawnEnemies(Enemy *enemies, int count){
     for(int i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
         enemies[i] = (Enemy){
-            .position = {sinf(angle) * 15.0f, 1.5f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
+            .position = {sinf(angle) * 15.0f, 0.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
         };
     }
 }
@@ -34,7 +34,9 @@ void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
         Vector3 toPlayer = Vector3Subtract(target, enemies[i].position);
         toPlayer.y = 0.0f;
         float distance = Vector3Length(toPlayer);
-    
+        
+        enemies[i].angle = atan2f(toPlayer.x, toPlayer.z) * RAD2DEG;
+
         if(distance > stopDistance){
             Vector3 direction = Vector3Scale(toPlayer, 1.0f / distance);
             Vector3 step = Vector3Scale(direction, enemies[i].speed * deltaTime);
@@ -42,7 +44,9 @@ void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
         }
     }
 }
-
+void unloadEnemyModel(EnemyModel *enemyModel){
+    UnloadModel(enemyModel->model);
+}
 void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel){
     Vector3 axisY = { 0.0f, 1.0f, 0.0f };
     Vector3 scale = {enemyModel->scale, enemyModel->scale, enemyModel->scale};
