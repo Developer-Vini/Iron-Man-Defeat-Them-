@@ -15,7 +15,7 @@ int main(){
     Enemy enemies[MAX_ENEMIES]; 
     int enemyCount = 5;
     spawnEnemies(enemies, enemyCount);
-    EnemyModel enemyModel = loadEnemyModel("assets/3DModels/Enemy_EyeDrone.gltf", 1.7f, 0.0f);
+    EnemyModel enemyModel = loadEnemyModel("assets/3DModels/Enemy_EyeDrone.gltf", 0.3f, 0.0f);
     while (!WindowShouldClose()){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
@@ -24,7 +24,7 @@ int main(){
         updateCamera(&camera, &config, target, player.angleLook);
         drawGame(camera, &player, enemies, enemyCount, &enemyModel);
     }
-    
+
     unloadPlayer(&player);
     unloadEnemyModel(&enemyModel);
     CloseWindow();
