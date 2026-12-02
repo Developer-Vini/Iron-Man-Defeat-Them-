@@ -19,7 +19,7 @@ int main(){
     while (!WindowShouldClose()){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
-
+        updateEnemies(enemies, enemyCount, player.position, GetFrameTime());
         Vector3 target = {player.position.x, player.position.y - player.groundY, player.position.z};
         updateCamera(&camera, &config, target, player.angleLook);
         drawGame(camera, &player, enemies, enemyCount);
