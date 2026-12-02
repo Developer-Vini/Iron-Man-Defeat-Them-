@@ -20,6 +20,6 @@ typedef struct {
 } EnemyModel;
 
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset);
-void drawEnemies(const Enemy *enemies, int count, const EnemyModel);
+void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel);
 void unloadEnemyModel(EnemyModel *enemyModel);
 #endif
