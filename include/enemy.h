@@ -17,6 +17,11 @@ typedef struct {
     float scale;
     float groundY;
     float facingOffset;
+
+    ModelAnimation *anims;
+    int animCount;
+    int walkAnim;
+    float frame;
 } EnemyModel;
 
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset);
