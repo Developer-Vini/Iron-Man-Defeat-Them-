@@ -1,5 +1,6 @@
 #include "../include/enemy.h"
 #include "../include/libs/raymath.h"
+#include <stddef.h>
 
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     
@@ -78,6 +79,7 @@ void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
     }
 }
 void unloadEnemyModel(EnemyModel *enemyModel){
+    if(enemyModel->anims != NULL) UnloadModelAnimations(enemyModel->anims, enemyModel->animCount);
     UnloadModel(enemyModel->model);
 }
 void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel){
