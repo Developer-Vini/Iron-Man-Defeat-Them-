@@ -3,21 +3,23 @@
 
 #include "types.h"
 #define MAX_ENEMIES 8
+typedef enum {
+    ENEMY_IDLE,
+    ENEMY_CHASE,
+    ENEMY_ATTACK,
+    ENEMY_HIT,
+} EnemyState;
 typedef struct{
     Vector3 position;
     float speed;
     float angle;
     float radius;
     int health;
+    EnemyState state;
+    int frame;
     bool alive;
+    float hitTimer;
 }Enemy;
-
-typedef enum {
-    ENEMY_IDLE,
-    ENEMY_CHASE,
-    ENEMY_ATTACK,
-    ENEMY_HIT,
-}
 
 typedef struct {
     Model model;
@@ -29,6 +31,7 @@ typedef struct {
     int animCount;
     int walkAnim;
     float frame;
+    int idleAnim, chaseAnim, attackAnim, hitAnim;
 } EnemyModel;
 
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset);
