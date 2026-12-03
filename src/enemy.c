@@ -17,7 +17,7 @@ EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     enemyModel.model = LoadModel(path);
 
     BoundingBox box = GetModelBoundingBox(enemyModel.model);
-    float modelHeight = -box.max.z * box.min.y;
+    float modelHeight = box.max.y * box.min.y;
 
     enemyModel.scale = (modelHeight > 0.0f) ? height / modelHeight : 1.0f;
     enemyModel.groundY = -box.min.y * enemyModel.scale;
@@ -47,7 +47,7 @@ void spawnEnemies(Enemy *enemies, int count){
     for(int i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
         enemies[i] = (Enemy){
-            .position = {sinf(angle) * 15.0f, 0.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
+            .position = {sinf(angle) * 15.0f, 1.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
         };
     }
 }
@@ -110,7 +110,7 @@ void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vect
         if(!enemies[i].alive) continue;
         for(int j = i + 1; j < count; j++){
             if(!enemies[j].alive) continue;
-            Vector3 diff = Vector3Subtract(enemies[j].position, enemies[j].position);
+            Vector3 diff = Vector3Subtract(enemies[i].position, enemies[j].position);
             diff.y = 0.0f;
             float distance = Vector3Length(diff);
     
@@ -144,7 +144,13 @@ void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angle
         }
 
         enemies[i].health -= damage;
-        if(enemies[i].health <= 0) enemies[i].alive = false;
+        if(enemies[i].health <= 0) {
+            enemies[i].alive = false;
+        }else{
+            enemies[i].state = ENEMY_HIT;
+            enemies[i].frame = 0.0f;
+            enemies[i].hitTimer = 0.267;
+        }
     }
 }
 
@@ -158,8 +164,13 @@ void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel){
     for(int i = 0; i < count; i++){
         if(!enemies[i].alive) continue;
 
+        int animIndex = animForState(enemyModel, enemies[i].state);
+        if(animIndex >= 0){
+            UpdateModelAnimation(enemyModel->model, enemyModel->anims[animIndex], enemies[i].frame);
+        }
+
         Vector3 position =  enemies[i].position;
-        position.y += enemyModel->scale;
+        position.y += enemyModel->groundY;
 
         DrawModelEx(enemyModel->model, position, axisY, enemies[i].angle + enemyModel->facingOffset, scale, WHITE);
     }

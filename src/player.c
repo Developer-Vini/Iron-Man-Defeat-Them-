@@ -9,7 +9,7 @@ Player loadPlayer(const char *path){
     BoundingBox caixa = GetModelBoundingBox(player.model);
     float height = caixa.max.y - caixa.min.y;
     
-    player.groundY = -caixa.min.y * player.scale; 
+    player.groundY = player.scale * -caixa.min.y;
 
     player.scale =  (height > 0.0f) ? 1.8 / height : 1.0f;
     player.position = (Vector3){0.0f, player.groundY, 0.0f};
