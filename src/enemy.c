@@ -78,6 +78,29 @@ void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
         }
     }
 }
+
+void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angleLook, float range, int damage){
+    Vector3 front = { sinf(angleLook), 0.0f, cosf(angleLook)};
+
+    for(int i = 0; i < count; i++){
+        if(!enemies[i].alive) continue;
+
+        Vector3 toEnemy = Vector3Subtract(enemies[i].position, origin);
+        toEnemy.y = 0.0f;
+        float distance = Vector3Length(toEnemy);
+
+        if(distance > range) continue;
+
+        if(distance > 0.001f){
+            Vector3 direction = Vector3Scale(toEnemy, 1.0f / distance);
+            if(Vector3DotProduct(front, direction) < 0.5f) continue;
+        }
+
+        enemies[i].health -= damage;
+        if(enemies[i].health <= 0) enemies[i].alive = false;
+    }
+}
+
 void unloadEnemyModel(EnemyModel *enemyModel){
     if(enemyModel->anims != NULL) UnloadModelAnimations(enemyModel->anims, enemyModel->animCount);
     UnloadModel(enemyModel->model);

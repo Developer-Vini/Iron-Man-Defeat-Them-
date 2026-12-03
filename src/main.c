@@ -19,6 +19,9 @@ int main(){
     while (!WindowShouldClose()){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
+        if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+            damageEnemiesInRange(enemies, enemyCount, player.position, player.angleLook, 3.0f, 1.0f);
+        }
         updateEnemies(enemies, enemyCount, player.position, GetFrameTime());
         updateEnemyModel(&enemyModel, GetFrameTime());
         Vector3 target = {player.position.x, player.position.y - player.groundY, player.position.z};
