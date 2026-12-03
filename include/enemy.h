@@ -12,6 +12,13 @@ typedef struct{
     bool alive;
 }Enemy;
 
+typedef enum {
+    ENEMY_IDLE,
+    ENEMY_CHASE,
+    ENEMY_ATTACK,
+    ENEMY_HIT,
+}
+
 typedef struct {
     Model model;
     float scale;
