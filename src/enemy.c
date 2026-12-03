@@ -30,6 +30,18 @@ EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     
     return enemyModel;
 }
+static int animForState(const EnemyModel *enemyModel, EnemyState state){
+    switch(state){
+        case ENEMY_CHASE:
+            return enemyModel->chaseAnim;
+        case ENEMY_ATTACK:
+            return enemyModel->attackAnim;
+        case ENEMY_HIT:
+            return enemyModel->hitAnim;
+        default:
+            return enemyModel->idleAnim;
+    }
+}
 void spawnEnemies(Enemy *enemies, int count){
     for(int i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
