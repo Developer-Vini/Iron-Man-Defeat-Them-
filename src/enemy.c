@@ -69,9 +69,9 @@ void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
     UpdateModelAnimation(enemyModel->model, anim, enemyModel->frame);
 }
 void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime){
-    const float attackRange = 20.0f;
+    const float attackRange = 2.0f;
     const float minDistance = 1.5f;
-    const float aggroRange = 2.0f;
+    const float aggroRange = 20.0f;
 
     for(int i = 0; i < count; i++){
         Enemy *enemy = &enemies[i];
