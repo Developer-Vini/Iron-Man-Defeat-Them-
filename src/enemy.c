@@ -23,13 +23,11 @@ EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     enemyModel.facingOffset = facingOffset;
 
     enemyModel.anims = LoadModelAnimations(path, &enemyModel.animCount);
-
-    for(int i = 0; i < enemyModel.animCount; i++){
-        TraceLog(LOG_INFO, "animacoes do inimigo %d: %s", i, enemyModel.anims[i].name);
-    }
-
-    enemyModel.walkAnim = (enemyModel.animCount > 0) ? 0 : -1;
-
+    enemyModel.idleAnim = findEnemyAnimation(&enemyModel, "Idle");
+    enemyModel.chaseAnim = findEnemyAnimation(&enemyModel, "Charging");
+    enemyModel.attackAnim = findEnemyAnimation(&enemyModel, "Attack");
+    enemyModel.hitAnim = findEnemyAnimation(&enemyModel, "Hit");
+    
     return enemyModel;
 }
 void spawnEnemies(Enemy *enemies, int count){
