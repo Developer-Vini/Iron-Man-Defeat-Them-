@@ -67,7 +67,7 @@ void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
     enemyModel->frame = fmodf(enemyModel->frame, (float)anim.keyframeCount);
     UpdateModelAnimation(enemyModel->model, anim, enemyModel->frame);
 }
-void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
+void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime){
     const float attackRange = 20.0f;
     const float minDistance = 1.5f;
     const float aggroRange = 2.0f;
@@ -96,8 +96,35 @@ void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
         }else{
             setEnemyState(enemy, ENEMY_IDLE);
         }
+
+        int animIndex = animForState(enemyModel, enemy->state);
+        if(animIndex >= 0){
+            int frames = enemyModel->anims[animIndex].keyframeCount;
+            enemy->frame += 30.0f * deltaTime;
+            if(frames > 0) enemy->frame = fmodf(enemy->frame, (float)frames);
+        }
+    }
+
+    for(int i = 0; i < count; i++){
+        if(!enemies[i].alive) continue;
+        for(int j = i + 1; j < count; j++){
+            if(!enemies[j].alive) continue;
+            Vector3 diff = Vector3Subtract(enemies[j].position, enemies[j].position);
+            diff.y = 0.0f;
+            float distance = Vector3Length(diff);
+    
+            if(distance < minDistance){
+                Vector3 push = (distance > 0.001f) ? Vector3Scale(diff, 1.0f / distance) : (Vector3){1.0f, 0.0f, 0.0f};
+                float over = (minDistance - distance) * 0.5f;
+                //Vector3 direction = Vector3Scale(toPlayer, 1.0f / distance);
+                //Vector3 step = Vector3Scale(direction, enemies[i].speed * deltaTime);
+                enemies[j].position = Vector3Add(enemies[j].position, Vector3Scale(push, over));
+                enemies[j].position = Vector3Subtract(enemies[j].position, Vector3Scale(push, over));
+            }
+        }
     }
 }
+
 void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angleLook, float range, int damage){
     Vector3 front = { sinf(angleLook), 0.0f, cosf(angleLook)};
 
