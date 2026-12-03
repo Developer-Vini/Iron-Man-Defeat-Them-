@@ -2,6 +2,14 @@
 #include "../include/libs/raymath.h"
 #include <stddef.h>
 
+static int findEnemyAnimation(const EnemyModel *enemyModel, const char *name){
+    for(int i = 0; i < enemyModel->animCount; i++){
+        if(strcmp(enemyModel->anims[i].name, name) == 0){
+            return i;
+        }
+    }
+    return -1;
+}
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset){
     
     EnemyModel enemyModel = { 0 };
