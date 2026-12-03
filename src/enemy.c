@@ -39,6 +39,12 @@ void spawnEnemies(Enemy *enemies, int count){
     }
 }
 
+static void setEnemyState(Enemy *enemy, EnemyState state){
+    if(enemy->state == state) return;
+    enemy->state = state;
+    enemy->frame = 0.0f;
+}
+
 void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
     if(enemyModel->walkAnim < 0) return;
 
@@ -50,41 +56,36 @@ void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
     UpdateModelAnimation(enemyModel->model, anim, enemyModel->frame);
 }
 void updateEnemies(Enemy *enemies, int count, Vector3 target, float deltaTime){
-    const float stopDistance = 2.0f;
+    const float attackRange = 20.0f;
     const float minDistance = 1.5f;
+    const float aggroRange = 2.0f;
 
     for(int i = 0; i < count; i++){
-        if(!enemies[i].alive) continue;
-        for(int j = i + 1; j < count; j++){
-            if(!enemies[j].alive) continue;
-        
-            Vector3 diff = Vector3Subtract(enemies[i].position, enemies[j].position);
-            diff.y = 0.0f;
-            float distance = Vector3Length(diff);
-            
-            if(distance < minDistance){
-                Vector3 push = (distance > 0.001f) ? Vector3Scale(diff, 1.0f / distance) : (Vector3){ 1.0f, 0.0f, 0.0f};
-                float over = (minDistance - distance) * 0.5f;
-                enemies[i].position = Vector3Add(enemies[i].position, Vector3Scale(push, over));
-                enemies[j].position = Vector3Subtract(enemies[j].position, Vector3Scale(push, over));
-        
-            }
-        }
+        Enemy *enemy = &enemies[i];
+
+        if(!enemy->alive) continue;
 
         Vector3 toPlayer = Vector3Subtract(target, enemies[i].position);
         toPlayer.y = 0.0f;
         float distance = Vector3Length(toPlayer);
         
-        enemies[i].angle = atan2f(toPlayer.x, toPlayer.z) * RAD2DEG;
+        if(distance > 0.001f) enemy->angle = atan2f(toPlayer.x, toPlayer.z) * RAD2DEG;
 
-        if(distance > stopDistance){
+        if(enemy->state == ENEMY_HIT){
+            enemy->hitTimer -= deltaTime;
+            if(enemy->hitTimer <= 0.0f) setEnemyState(enemy, ENEMY_IDLE);
+        }else if(distance <= attackRange){
+            setEnemyState(enemy, ENEMY_ATTACK);
+        }else if(distance <= aggroRange){
+            setEnemyState(enemy, ENEMY_CHASE);
             Vector3 direction = Vector3Scale(toPlayer, 1.0f / distance);
-            Vector3 step = Vector3Scale(direction, enemies[i].speed * deltaTime);
-            enemies[i].position = Vector3Add(enemies[i].position, step);
+            Vector3 step = Vector3Scale(direction, enemy->speed * deltaTime);
+            enemy->position = Vector3Add(enemy->position, step);
+        }else{
+            setEnemyState(enemy, ENEMY_IDLE);
         }
     }
 }
-
 void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angleLook, float range, int damage){
     Vector3 front = { sinf(angleLook), 0.0f, cosf(angleLook)};
 
