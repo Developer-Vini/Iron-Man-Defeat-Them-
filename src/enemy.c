@@ -1,6 +1,7 @@
 #include "../include/enemy.h"
 #include "../include/libs/raymath.h"
 #include <stddef.h>
+#include <string.h>
 
 static int findEnemyAnimation(const EnemyModel *enemyModel, const char *name){
     for(int i = 0; i < enemyModel->animCount; i++){
