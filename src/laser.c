@@ -1,15 +1,18 @@
 #include "../include/laser.h"
 #include "../include/libs/raymath.h"
 
-#define MUZLE_HEIGHT 1.7
+#define MUZLE_HEIGHT 1.7f
+#define LASER_LIFE 1.5f
+#define MUZLE_FOWARD 1.5f
+#define MAX_LASER 16
 
 static void spawLaser(Laser *lasers, Vector3 from, Vector3 animTarget){
-    for(int i = 0; i < 16; i++){
+    for(int i = 0; i < MAX_LASER; i++){
         if(lasers[i].active) continue;
 
         lasers[i].position = from;
         lasers[i].direction = Vector3Normalize(Vector3Subtract(animTarget, from));
-        lasers[i].life = 1.5;
+        lasers[i].life = LASER_LIFE;
         lasers[i].active;
         return;
     }
@@ -20,7 +23,7 @@ static Vector3 muzlePoistion(const Player *player, float side){
     Vector3 right = {-cosf(player->angleLook), 0.0f, sinf(player->angleLook)};
 
     Vector3 position = player->position;
-    position = Vector3Add(position, Vector3Scale(front, 1.5 * player->scale));
+    position = Vector3Add(position, Vector3Scale(front, MUZLE_FOWARD * player->scale));
     position = Vector3Add(position, Vector3Scale(right, side * player->scale));
     position.y += MUZLE_HEIGHT * player->scale;
 
