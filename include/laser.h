@@ -8,7 +8,6 @@ typedef struct {
     Vector3 direction;
 
     bool active;
-    /* data */
 }Laser;
 
 void fireLasers(Laser *lasers, const Player *player, Vector3 animTarget);
