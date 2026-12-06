@@ -44,10 +44,11 @@ static int animForState(const EnemyModel *enemyModel, EnemyState state){
     }
 }
 void spawnEnemies(Enemy *enemies, int count){
+    if(enemies == NULL || count <= 0) return;
     for(int i = 0; i < count; i++){
         float angle = (2.0f * PI / count) * i;
         enemies[i] = (Enemy){
-            .position = {sinf(angle) * 15.0f, 1.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
+            .position = {sinf(angle) * 15.0f, 0.0f, cosf(angle) * 15.0f}, .speed = 2.0f, .radius = 0.6f, .health = 3, .alive = true
         };
     }
 }
@@ -58,16 +59,6 @@ static void setEnemyState(Enemy *enemy, EnemyState state){
     enemy->frame = 0.0f;
 }
 
-void updateEnemyModel(EnemyModel *enemyModel, float deltaTime){
-    if(enemyModel->walkAnim < 0) return;
-
-    ModelAnimation anim = enemyModel->anims[enemyModel->walkAnim];
-    if(anim.keyframeCount <= 0) return;
-
-    enemyModel->frame += 30.0f * deltaTime;
-    enemyModel->frame = fmodf(enemyModel->frame, (float)anim.keyframeCount);
-    UpdateModelAnimation(enemyModel->model, anim, enemyModel->frame);
-}
 void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime){
     const float attackRange = 2.0f;
     const float minDistance = 1.5f;
@@ -119,7 +110,7 @@ void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vect
                 float over = (minDistance - distance) * 0.5f;
                 //Vector3 direction = Vector3Scale(toPlayer, 1.0f / distance);
                 //Vector3 step = Vector3Scale(direction, enemies[i].speed * deltaTime);
-                enemies[j].position = Vector3Add(enemies[j].position, Vector3Scale(push, over));
+                enemies[i].position = Vector3Add(enemies[i].position, Vector3Scale(push, over));
                 enemies[j].position = Vector3Subtract(enemies[j].position, Vector3Scale(push, over));
             }
         }

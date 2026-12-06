@@ -16,7 +16,7 @@ typedef struct{
     float radius;
     int health;
     EnemyState state;
-    int frame;
+    float frame;
     bool alive;
     float hitTimer;
 }Enemy;
@@ -34,12 +34,13 @@ typedef struct {
     int idleAnim, chaseAnim, attackAnim, hitAnim;
 } EnemyModel;
 
+
 EnemyModel loadEnemyModel(const char *path, float height, float facingOffset);
 void drawEnemies(const Enemy *enemies, int count, const EnemyModel *enemyModel);
 void unloadEnemyModel(EnemyModel *enemyModel);
 void spawnEnemies(Enemy *enemies, int count);
 void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime);
-void updateEnemyModel(EnemyModel *enemyModel, float deltaTime);
+//void updateEnemyModel(EnemyModel *enemyModel, float deltaTime);
 
 void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angleLook, float range, int damage);
 
