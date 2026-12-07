@@ -17,7 +17,7 @@ static void spawLaser(Laser *lasers, Vector3 from, Vector3 animTarget){
         lasers[i].position = from;
         lasers[i].direction = Vector3Normalize(Vector3Subtract(animTarget, from));
         lasers[i].life = LASER_LIFE;
-        lasers[i].active;
+        lasers[i].active = true;
         return;
     }
 }
@@ -39,9 +39,9 @@ void fireLasers(Laser *lasers, const Player *player, Vector3 animTarget){
 }
 void updateLasers(Laser *lasers, float deltaTime){
     for(int i = 0; i < MAX_LASER; i++){
-        if(lasers[i].active) continue;
+        if(!lasers[i].active) continue;
 
-        lasers[i].position = Vector3Add(lasers[i].position, Vector3Scale(lasers[i].position, LASER_SPEED * deltaTime));
+        lasers[i].position = Vector3Add(lasers[i].position, Vector3Scale(lasers[i].direction, LASER_SPEED * deltaTime));
         lasers[i].life -= deltaTime;
     
         if(lasers[i].life <= 0.0f){

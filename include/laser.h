@@ -2,7 +2,7 @@
 #define LASER_H
 
 #include "enemy.h"
-
+#define MAX_LASERS 16
 typedef struct {
     Vector3 position;
     Vector3 direction;

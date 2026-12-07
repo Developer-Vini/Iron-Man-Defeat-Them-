@@ -2,6 +2,8 @@
 #include "../include/win/window.h"
 #include "../include/player.h"
 #include "../include/enemy.h"
+#include "../include/laser.h"
+#include "../include/libs/raymath.h"
 
 int main(){
     startWindow();
@@ -16,9 +18,18 @@ int main(){
     int enemyCount = 5;
     spawnEnemies(enemies, enemyCount);
     EnemyModel enemyModel = loadEnemyModel("assets/3DModels/Enemy_EyeDrone.gltf", 0.3f, 0.0f);
+    Laser lasers[MAX_LASERS] = {0};
     while (!WindowShouldClose()){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
+        if(IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)){
+            Vector3 front = {sinf(player.angleLook), 0.0f, cosf(player.angleLook)};
+            Vector3 animTarget = Vector3Add(player.position, Vector3Scale(front, 40.0f));
+            animTarget.y += 1.0f;
+            fireLasers(lasers, &player, animTarget);
+        }
+        updateLasers(lasers, GetFrameTime());
+
         if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
             damageEnemiesInRange(enemies, enemyCount, player.position, player.angleLook, 3.0f, 1.0f);
         }
@@ -26,7 +37,7 @@ int main(){
         //updateEnemyModel(&enemyModel, GetFrameTime());
         Vector3 target = {player.position.x, player.position.y - player.groundY, player.position.z};
         updateCamera(&camera, &config, target, player.angleLook);
-        drawGame(camera, &player, enemies, enemyCount, &enemyModel);
+        drawGame(camera, &player, enemies, enemyCount, &enemyModel, lasers);
     }
 
 
