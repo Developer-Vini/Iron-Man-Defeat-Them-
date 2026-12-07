@@ -23,9 +23,9 @@ int main(){
         controlMouse(&config, &player);
         updatePlayer(&player, GetFrameTime());
         if(IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)){
-            Vector3 front = {sinf(player.angleLook), 0.0f, cosf(player.angleLook)};
-            Vector3 animTarget = Vector3Add(player.position, Vector3Scale(front, 40.0f));
-            animTarget.y += 1.0f;
+            Vector3 foward = Vector3Normalize(Vector3Subtract(camera.target, camera.position));
+            Vector3 animTarget = Vector3Add(player.position, Vector3Scale(foward, 40.0f));
+            // animTarget.y += 1.0f;
             fireLasers(lasers, &player, animTarget);
         }
         updateLasers(lasers, GetFrameTime());
@@ -39,6 +39,7 @@ int main(){
         updateCamera(&camera, &config, target, player.angleLook);
         drawGame(camera, &player, enemies, enemyCount, &enemyModel, lasers);
     }
+
 
 
     unloadPlayer(&player);

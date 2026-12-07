@@ -16,6 +16,8 @@ void drawGame(Camera3D camera, const Player *player, const Enemy *enemies, int c
             drawEnemies(enemies, count, enemyModel);      
             drawLasers(lasers);
             EndMode3D();
+            // DrawCircleLines(GetScreenWidth() / 2, GetScreenHeight() / 2, 7, BLACK);
+            DrawCircle(GetScreenWidth() / 2, GetScreenHeight() / 2, 2, BLACK);
         DrawFPS(10, 10);
     EndDrawing();
 }
