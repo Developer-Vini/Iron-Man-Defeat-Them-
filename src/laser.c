@@ -30,5 +30,6 @@ static Vector3 muzlePoistion(const Player *player, float side){
     return position;
 }
 void fireLasers(Laser *lasers, const Player *player, Vector3 animTarget){
-
+    spawLaser(lasers, muzlePoistion(player, 0.27f), animTarget);
+    spawLaser(lasers, muzlePoistion(player, -0.10f), animTarget);
 }
