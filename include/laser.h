@@ -12,6 +12,7 @@ typedef struct {
 }Laser;
 
 void fireLasers(Laser *lasers, const Player *player, Vector3 animTarget);
+void updateLasers(Laser *lasers, float deltaTime);
 
 
 #endif
