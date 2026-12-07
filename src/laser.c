@@ -8,6 +8,7 @@
 #define RIGHT_HAND 0.27f
 #define LEFT_HAND -0.10f
 #define LASER_SPEED 2.0f
+#define LASER_LENGHT 1.5f
 
 static void spawLaser(Laser *lasers, Vector3 from, Vector3 animTarget){
     for(int i = 0; i < MAX_LASER; i++){
@@ -46,5 +47,18 @@ void updateLasers(Laser *lasers, float deltaTime){
         if(lasers[i].life <= 0.0f){
             lasers[i].active = false;
         }
+    }
+}
+
+void drawLasers(const Laser *lasers){
+    for(int i = 0; i < MAX_LASER; i++){
+        if(!lasers[i].active) continue;
+
+        Vector3 head = lasers[i].position;
+        Vector3 tail = Vector3Subtract(head, Vector3Scale(lasers[i].direction, LASER_LENGHT));
+
+        DrawCylinderEx(tail, head, 0.06f, 0.06f, 8, (Color){0, 200, 255, 255});
+        DrawCylinderEx(tail, head, 0.06f * 0.45f, 0.06f * 0.45f, 8, WHITE);
+        DrawSphere(head, 0.06f * 1.4f, (Color){180, 240, 255, 255});
     }
 }
