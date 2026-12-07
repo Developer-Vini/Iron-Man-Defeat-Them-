@@ -7,14 +7,15 @@ void startWindow(void){
     SetTargetFPS(60);
     DisableCursor();
 }
-void drawGame(Camera3D camera, const Player *player, const Enemy *enemies, int count, const EnemyModel *enemyModel){
+void drawGame(Camera3D camera, const Player *player, const Enemy *enemies, int count, const EnemyModel *enemyModel, const Laser *lasers){
     BeginDrawing();
     ClearBackground(RAYWHITE);
         BeginMode3D(camera);
             drawFloor();
             drawPlayer(player);      
             drawEnemies(enemies, count, enemyModel);      
-        EndMode3D();
+            drawLasers(lasers);
+            EndMode3D();
         DrawFPS(10, 10);
     EndDrawing();
 }
