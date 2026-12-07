@@ -5,6 +5,8 @@
 #define LASER_LIFE 1.5f
 #define MUZLE_FOWARD 1.5f
 #define MAX_LASER 16
+#define RIGHT_HAND 0.27f
+#define LEFT_HAND -0.10f
 
 static void spawLaser(Laser *lasers, Vector3 from, Vector3 animTarget){
     for(int i = 0; i < MAX_LASER; i++){
@@ -30,6 +32,6 @@ static Vector3 muzlePoistion(const Player *player, float side){
     return position;
 }
 void fireLasers(Laser *lasers, const Player *player, Vector3 animTarget){
-    spawLaser(lasers, muzlePoistion(player, 0.27f), animTarget);
-    spawLaser(lasers, muzlePoistion(player, -0.10f), animTarget);
+    spawLaser(lasers, muzlePoistion(player, RIGHT_HAND), animTarget);
+    spawLaser(lasers, muzlePoistion(player, LEFT_HAND), animTarget);
 }
