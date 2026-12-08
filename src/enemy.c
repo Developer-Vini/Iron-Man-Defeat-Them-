@@ -59,6 +59,17 @@ static void setEnemyState(Enemy *enemy, EnemyState state){
     enemy->frame = 0.0f;
 }
 
+void damageEnemy(Enemy *enemy, int damage){
+    enemy->health -= damage;
+
+    if(enemy->health <= 0){
+        enemy->alive = false;
+    }else{
+        enemy->state = ENEMY_HIT;
+        enemy->frame = 0.0f;
+        enemy->hitTimer = 0.267;
+    }
+}
 void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime){
     const float attackRange = 2.0f;
     const float minDistance = 1.5f;
