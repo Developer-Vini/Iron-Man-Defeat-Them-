@@ -41,5 +41,5 @@ void unloadEnemyModel(EnemyModel *enemyModel);
 void spawnEnemies(Enemy *enemies, int count);
 void updateEnemies(Enemy *enemies, int count, const EnemyModel *enemyModel, Vector3 target, float deltaTime);
 void damageEnemiesInRange(Enemy *enemies, int count, Vector3 origin, float angleLook, float range, int damage);
-
+void damageEnemy(Enemy *enemy, int damage);
 #endif
